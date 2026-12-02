@@ -1,3 +1,38 @@
+# ThermoScope for Android
+
+ThermoScope is now an Android app built with **Kotlin + Jetpack Compose**. It carries the original project’s thermal/power diagnostics into a dark, minimal, elegant-brutalist dashboard designed for a phone screen.
+
+## What is included
+
+- Live device snapshot: battery percentage, temperature, voltage, health, charging state, and screen state.
+- A safe public-API mode with optional **Usage Access** to rank recent foreground-heavy user apps.
+- A built-in **ADB shell integration** for richer signals: CPU sample, `batterystats` mAh, wakelocks, alarms, Doze exemptions, and crash/ANR event logs.
+- The original weighted suspect score: CPU, screen-off activity, wakelock, alarm/wakeup, Doze, and power-use signals.
+- Watch mode, sampling every 30 seconds while the app is open.
+- Guarded cleanup: a per-app confirmation dialog before issuing `am force-stop`; protected packages such as WhatsApp and Termux are excluded.
+
+## ADB setup in the Android app
+
+ThermoScope includes its own ADB client; no separate Shizuku app or computer is needed. Connect the phone to Wi-Fi, then on Android 11+ enable **Developer options → Wireless debugging**, open **Pair device with pairing code**, and enter the displayed pairing port and six-digit code in ThermoScope. Keep the Android pairing dialog open while pairing. Android will ask you to approve the pairing once; after that, ThermoScope saves its ADB identity privately and can reconnect while Wireless debugging is enabled. The pairing and connection ports are different.
+
+The Android app visibly reports unavailable shell signals rather than treating them as zero, since OEM Android builds expose different ADB capabilities. Wireless debugging must be enabled by the user; Android does not allow an app to silently turn it on.
+
+The original Bash/ADB utility below still uses a computer-side `adb` binary and its setup instructions apply to that CLI only.
+
+## Build
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+The debug APK is produced at `app/build/outputs/apk/debug/app-debug.apk`. The project uses JDK 17, Android SDK API 36, and includes a Gradle Wrapper.
+
+## Legacy CLI reference
+
+The original Apache-2.0 Bash/ADB utility remains in `thermoscope.sh`; its documentation follows for users who prefer the desktop/Termux workflow.
+
+---
+
 <div align="center">
 
 <img src="screenshots/banner.png" alt="ThermoScope - Android thermal and power diagnostics over ADB" width="100%">
